@@ -1,0 +1,4 @@
+import { DemoUser, OrgRole } from "@/lib/mock-data";
+export class AuthorizationError extends Error{status:number;constructor(m:string,s=403){super(m);this.status=s}}
+export function assertPlatformAdmin(u:DemoUser|null):DemoUser{if(!u)throw new AuthorizationError("Auth required",401);if(!u.isPlatformAdmin)throw new AuthorizationError("Forbidden",403);return u}
+export function assertOrganizationAccess(u:DemoUser|null,orgId:string,roles?:OrgRole[]):DemoUser{if(!u)throw new AuthorizationError("Auth required",401);if(u.isPlatformAdmin)return u;if(!u.organizationId||u.organizationId!==orgId)throw new AuthorizationError("Cross-tenant denied",403);if(roles&&roles.length>0&&!roles.includes(u.role as OrgRole))throw new AuthorizationError("Insufficient role",403);return u}

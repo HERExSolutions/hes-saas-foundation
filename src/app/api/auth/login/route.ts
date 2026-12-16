@@ -1,0 +1,2 @@
+import { NextResponse } from "next/server";import { DEMO_USERS } from "@/lib/mock-data";import { setSessionCookie } from "@/server/auth/session";
+export async function POST(req:Request){const b=await req.json(),e=String(b.email||"").trim().toLowerCase(),u=DEMO_USERS.find(x=>x.email.toLowerCase()===e);if(!u)return NextResponse.json({error:"Invalid demo credentials"},{status:401});await setSessionCookie(u);return NextResponse.json({ok:true,redirectTo:u.isPlatformAdmin?"/admin":"/org"})}

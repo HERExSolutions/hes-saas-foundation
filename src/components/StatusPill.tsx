@@ -1,0 +1,1 @@
+export function StatusPill({variant,label}:{variant:"green"|"yellow"|"red"|"gray";label:string}){const s={green:"bg-emerald-100 text-emerald-900",yellow:"bg-amber-100 text-amber-900",red:"bg-rose-100 text-rose-900",gray:"bg-slate-100 text-slate-700"};return <span className={"inline-flex rounded-full px-2.5 py-0.5 text-xs font-semibold "+s[variant]}>{label}</span>}

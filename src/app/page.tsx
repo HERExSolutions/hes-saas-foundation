@@ -1,0 +1,2 @@
+import {redirect} from "next/navigation";import {getCurrentSession} from "@/server/auth/session";
+export default async function Home(){const u=await getCurrentSession();if(!u)redirect("/login");redirect(u.isPlatformAdmin?"/admin":"/org")}
